@@ -1,0 +1,172 @@
+/* =========================================
+   1. IMPORTAÇÃO DE FONTES (Google Fonts)
+   Playfair Display: Elegante para Títulos
+   Inter: Limpa e moderna para leitura
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+/* =========================================
+   2. VARIÁVEIS DE COR (Paleta Sofisticada)
+   ========================================= */
+:root {
+    --cor-primaria: #c0392b;       /* Terracota Escuro (Substitui o vermelho) */
+    --cor-secundaria: #2c3e50;     /* Azul Petróleo Escuro (Texto e Navbar) */
+    --cor-fundo: #f9f9f7;          /* Creme muito suave (Off-white) */
+    --cor-card-bg: #ffffff;        /* Branco puro */
+    --cor-texto: #4a4a4a;          /* Cinza escuro (mais suave que preto) */
+    --sombra-suave: 0 10px 30px rgba(0, 0, 0, 0.08); /* Sombra moderna */
+    --borda-raio: 12px;            /* Arredondamento padrão */
+}
+
+/* =========================================
+   3. ESTRUTURA GERAL
+   ========================================= */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cor-fundo) !important;
+    color: var(--cor-texto);
+    line-height: 1.7; /* Melhora a leitura */
+    -webkit-font-smoothing: antialiased; /* Texto mais nítido */
+}
+
+/* Títulos estilo "Revista de Culinária" */
+h1, h2, h3, h4, h5, .navbar-brand, .card-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--cor-secundaria);
+    font-weight: 700;
+}
+
+/* Links sem sublinhado feio */
+a {
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+   4. NAVBAR (Barra de Navegação)
+   ========================================= */
+/* Sobrescreve o vermelho do Bootstrap */
+.navbar {
+    background-color: var(--cor-secundaria) !important; /* Fundo escuro elegante */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1rem 0; /* Mais altura */
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    font-style: italic; /* Toque clássico */
+}
+
+/* =========================================
+   5. CARDS (Onde as receitas aparecem)
+   ========================================= */
+.card {
+    border: none; /* Remove a borda cinza do bootstrap */
+    border-radius: var(--borda-raio);
+    background-color: var(--cor-card-bg);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02); /* Sombra quase invisível inicial */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Para a imagem não sair ao dar zoom */
+    height: 100%;
+}
+
+/* Efeito ao passar o mouse (Hover) */
+.card:hover {
+    transform: translateY(-8px); /* Sobe um pouquinho */
+    box-shadow: var(--sombra-suave); /* Sombra cresce */
+}
+
+/* Imagem do Card */
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Zoom na imagem ao passar o mouse */
+.card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title a {
+    color: var(--cor-secundaria);
+    background-image: linear-gradient(var(--cor-primaria), var(--cor-primaria));
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px; /* Sublinhado animado */
+    transition: background-size .3s;
+}
+
+.card:hover .card-title a {
+    background-size: 100% 2px; /* Aparece o sublinhado */
+    color: var(--cor-primaria);
+}
+
+/* =========================================
+   6. BOTÕES E TAGS
+   ========================================= */
+/* Botão "Ver Receita" e outros principais */
+.btn-primary {
+    background-color: var(--cor-primaria);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 8px 20px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: #a93226; /* Um pouco mais escuro */
+    transform: scale(1.02);
+}
+
+/* Botões de Categorias (Pílulas) */
+.rounded-pill {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+/* Ajuste nas cores das categorias */
+.btn-outline-danger {
+    color: var(--cor-secundaria);
+    border-color: #e0e0e0;
+}
+.btn-outline-danger:hover, .btn-danger {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: white;
+}
+
+/* Botão Favorito */
+.btn-outline-warning {
+    color: #f39c12;
+    border-color: #f39c12;
+}
+.btn-outline-warning:hover, .btn-warning {
+    background-color: #f39c12;
+    color: white;
+}
+
+/* =========================================
+   7. FORMULÁRIOS E INPUTS
+   ========================================= */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 10px 15px;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1); /* Brilho vermelho suave */
+    border-color: var(--cor-primaria);
+}

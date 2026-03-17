@@ -1,0 +1,7 @@
+# Ignorar arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ignorar configurações da sua IDE (VS Code, etc)
+.vscode/
+.idea/
